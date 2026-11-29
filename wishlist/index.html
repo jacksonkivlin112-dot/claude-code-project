@@ -1,0 +1,487 @@
+<title>Want List</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a shop-window grid of photo cards, each priced with a yellow hang tag; a running total sits above. */
+:root {
+  --bg: #eceff4;
+  --surface: #ffffff;
+  --surface-2: #f5f7fa;
+  --ink: #141821;
+  --muted: #5a6374;
+  --line: #d8dde6;
+  --accent: #2a55f0;
+  --accent-ink: #ffffff;
+  --tag: #ffd43b;
+  --tag-ink: #1b1600;
+  --good: #16865a;
+  --good-bg: #dff3ea;
+  --danger: #c4321f;
+  --shadow: 0 1px 2px rgba(20,24,33,.06), 0 6px 20px rgba(20,24,33,.06);
+  --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1218; --surface: #181c25; --surface-2: #1f2430; --ink: #e8ecf3; --muted: #98a1b3;
+    --line: #2b3140; --accent: #7d9bff; --accent-ink: #0b1020; --tag: #ffd43b; --tag-ink: #1b1600;
+    --good: #5fd3a0; --good-bg: #173527; --danger: #ff7b68;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1218; --surface: #181c25; --surface-2: #1f2430; --ink: #e8ecf3; --muted: #98a1b3;
+  --line: #2b3140; --accent: #7d9bff; --accent-ink: #0b1020; --tag: #ffd43b; --tag-ink: #1b1600;
+  --good: #5fd3a0; --good-bg: #173527; --danger: #ff7b68;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 6vw, 3rem); line-height: 1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 6px 0 0; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { color: var(--danger); }
+.btn.danger-solid { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stat { padding: 14px 18px; display: grid; gap: 2px; min-width: 0; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.stat .v { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.25rem, 4vw, 1.75rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.search { flex: 1 1 180px; min-width: 0; }
+.field { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 12px; width: 100%; }
+select.field { width: auto; }
+
+.notice { background: var(--surface-2); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; color: var(--muted); font-size: 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); min-width: 0; }
+.card.got .photo img, .card.got .photo .ph { filter: grayscale(.8); opacity: .6; }
+.photo { position: relative; aspect-ratio: 1 / 1; max-width: 100%; background: var(--surface-2); overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph { width: 100%; height: 100%; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 72px; color: var(--line); }
+.tag { position: absolute; top: 12px; right: 12px; background: var(--tag); color: var(--tag-ink); font-family: var(--f-display); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; padding: 5px 12px 5px 22px; border-radius: 4px 8px 8px 4px; clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.tag::before { content: ""; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: rgba(0,0,0,.35); }
+.badge { position: absolute; left: 12px; top: 12px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background: var(--surface); color: var(--ink); }
+.badge.got { background: var(--good-bg); color: var(--good); }
+.badge.ex { background: var(--ink); color: var(--bg); }
+.body { padding: 14px 16px 16px; display: grid; gap: 6px; flex: 1; align-content: start; }
+.name { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.meta a:hover { text-decoration: underline; }
+.chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.chip.must { border-color: var(--accent); color: var(--accent); }
+.notes { font-size: 13.5px; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+.actions { display: flex; gap: 8px; padding: 0 16px 16px; flex-wrap: wrap; }
+.actions .btn { padding: 7px 11px; font-size: 13.5px; }
+.actions .grow { flex: 1; justify-content: center; }
+.btn.is-got { background: var(--good-bg); color: var(--good); border-color: transparent; }
+
+.empty { text-align: center; padding: 48px 20px; background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; display: grid; gap: 10px; justify-items: center; }
+.empty h2 { font-family: var(--f-display); margin: 0; font-size: 1.5rem; }
+.empty p { margin: 0; color: var(--muted); max-width: 46ch; }
+
+/* Modal */
+.overlay { position: fixed; inset: 0; background: rgba(10,12,18,.55); display: grid; place-items: center; z-index: 50; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.modal { background: var(--surface); border-radius: 18px; width: min(560px, 100%); max-height: 100%; overflow: auto; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.modal header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 4px; }
+.modal h2 { font-family: var(--f-display); margin: 0; font-size: 1.4rem; }
+.x { border: 0; background: transparent; font-size: 22px; line-height: 1; color: var(--muted); padding: 4px 8px; }
+form.item { display: grid; gap: 14px; padding: 12px 20px 20px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .row { grid-template-columns: 1fr; } .summary { grid-template-columns: 1fr; } .stat + .stat { border-left: 0; border-top: 1px solid var(--line); } }
+label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; color: var(--muted); }
+label .field { color: var(--ink); font-weight: 400; font-size: 15px; }
+.drop { border: 2px dashed var(--line); border-radius: 14px; background: var(--surface-2); display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 12px; }
+.drop.over { border-color: var(--accent); }
+.drop .thumb { width: 96px; height: 96px; border-radius: 10px; background: var(--surface); overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 12px; text-align: center; }
+.drop .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.drop p { margin: 0; font-size: 13px; color: var(--muted); }
+.drop .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.err { color: var(--danger); font-size: 13.5px; margin: 0; }
+.confirm { display: flex; gap: 8px; align-items: center; padding: 0 16px 16px; flex-wrap: wrap; font-size: 13.5px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 600; z-index: 60; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-2px); }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Want List</h1>
+      <p class="sub">Everything you have your eye on, with a photo and a price.</p>
+    </div>
+    <button class="btn primary" id="addBtn" type="button">+ Add item</button>
+  </header>
+
+  <section class="summary" aria-label="Totals">
+    <div class="stat"><span class="k">Still want</span><span class="v" id="sWant">0</span></div>
+    <div class="stat"><span class="k">Total cost</span><span class="v" id="sTotal">$0</span></div>
+    <div class="stat"><span class="k">Got so far</span><span class="v" id="sGot">0</span></div>
+  </section>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Show">
+      <button type="button" data-filter="want" aria-pressed="true">Want</button>
+      <button type="button" data-filter="got" aria-pressed="false">Got</button>
+      <button type="button" data-filter="all" aria-pressed="false">All</button>
+    </div>
+    <label class="sr" for="sort">Sort</label>
+    <select class="field" id="sort">
+      <option value="new">Newest first</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="must">Must-haves first</option>
+    </select>
+    <div class="search"><label class="sr" for="q">Search</label><input class="field" id="q" type="search" placeholder="Search items or stores"></div>
+  </div>
+
+  <div class="notice" id="notice" hidden></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h2 id="emptyTitle">Your list is empty</h2>
+    <p id="emptyText">Add the first thing you want. Snap or upload a photo, type the price, and it shows up here with a running total.</p>
+    <button class="btn primary" type="button" id="emptyAdd">+ Add your first item</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <header><h2 id="mTitle">Add item</h2><button class="x" type="button" id="mClose" aria-label="Close">×</button></header>
+    <form class="item" id="form" novalidate>
+      <div class="drop" id="drop">
+        <div class="thumb" id="thumb">No photo</div>
+        <div>
+          <p>Drop a photo here, paste one, or choose a file. Photos are resized before saving.</p>
+          <div class="links">
+            <button class="btn" type="button" id="pickBtn">Choose photo</button>
+            <button class="btn danger" type="button" id="clearPhoto" hidden>Remove</button>
+          </div>
+          <input type="file" id="file" accept="image/*" hidden>
+        </div>
+      </div>
+      <label>Item name<input class="field" id="fName" required maxlength="120" placeholder="e.g. Noise-cancelling headphones"></label>
+      <div class="row">
+        <label>Price (USD)<input class="field" id="fPrice" inputmode="decimal" placeholder="0.00"></label>
+        <label>Priority
+          <select class="field" id="fPri" style="width:100%">
+            <option value="nice">Nice to have</option>
+            <option value="must">Must have</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Store<input class="field" id="fStore" maxlength="80" placeholder="e.g. Target"></label>
+        <label>Link (optional)<input class="field" id="fLink" type="url" placeholder="https://"></label>
+      </div>
+      <label>Notes<textarea class="field" id="fNotes" rows="2" maxlength="400" placeholder="Size, color, wait for a sale..."></textarea></label>
+      <p class="err" id="fErr" hidden></p>
+      <div class="form-actions">
+        <button class="btn" type="button" id="cancelBtn">Cancel</button>
+        <button class="btn primary" type="submit" id="saveBtn">Save item</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const fmt = (n) => (typeof n === "number" && isFinite(n)) ? money.format(n) : "—";
+  const state = { items: [], filter: "want", sort: "new", q: "", confirmId: null, ready: false };
+  let assets = null;
+
+  // ---------- storage: shared db when available, this browser otherwise ----------
+  const local = {
+    key: "wantlist-items-v1",
+    read() { try { return JSON.parse(localStorage.getItem(this.key) || "[]"); } catch { return []; } },
+    write(list) { try { localStorage.setItem(this.key, JSON.stringify(list)); return true; } catch { return false; } },
+  };
+  const store = {
+    db: null,
+    async add(data) {
+      if (this.db) { await this.db.collection("items").add(data); return; }
+      const list = local.read(); list.push({ id: "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...data });
+      if (!local.write(list)) throw new Error("This browser could not save the item. The photo may be too large.");
+      setItems(list);
+    },
+    async update(id, patch) {
+      if (this.db) { await this.db.doc("items/" + id).update(patch); return; }
+      const list = local.read().map((x) => x.id === id ? { ...x, ...patch } : x);
+      local.write(list); setItems(list);
+    },
+    async remove(id) {
+      if (this.db) { await this.db.doc("items/" + id).delete(); return; }
+      const list = local.read().filter((x) => x.id !== id); local.write(list); setItems(list);
+    },
+  };
+  function setItems(list) { state.items = list; state.ready = true; render(); }
+
+  function notice(text) { const n = $("notice"); n.textContent = text || ""; n.hidden = !text; }
+  let toastTimer;
+  function toast(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2200); }
+
+  async function boot() {
+    render();
+    const use = window.claude && window.claude.use;
+    if (!use) { setItems(local.read()); notice("Saved in this browser only."); return; }
+    const [db, a] = await Promise.all([use("db").catch(() => null), use("assets").catch(() => null)]);
+    assets = a;
+    if (!db) { setItems(local.read()); notice("Sign in to sync your list across devices. For now items are saved in this browser."); return; }
+    store.db = db;
+    const timer = setTimeout(() => notice("Can't reach your saved list yet. It will appear when the connection returns."), 10000);
+    db.collection("items").onSnapshot((snap) => {
+      if (!snap.metadata || !snap.metadata.fromCache) { clearTimeout(timer); notice(""); }
+      setItems(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+    }, (e) => { clearTimeout(timer); notice("Your list stopped syncing (" + (e && e.code || "error") + "). Reload the page to reconnect."); });
+  }
+
+  // ---------- rendering ----------
+  function photoSrc(it) {
+    if (it.photo && /^[0-9a-f]{32}$/i.test(it.photo)) return "/_blob/" + it.photo;
+    if (typeof it.photoData === "string" && it.photoData.startsWith("data:image/")) return it.photoData;
+    return null;
+  }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function render() {
+    const items = state.items;
+    const want = items.filter((x) => !x.got);
+    $("sWant").textContent = want.length;
+    $("sTotal").textContent = money.format(want.reduce((s, x) => s + (Number(x.price) || 0), 0));
+    $("sGot").textContent = items.length - want.length;
+
+    let list = items.filter((x) => state.filter === "all" ? true : state.filter === "got" ? x.got : !x.got);
+    const q = state.q.trim().toLowerCase();
+    if (q) list = list.filter((x) => [x.name, x.store, x.notes].some((v) => String(v || "").toLowerCase().includes(q)));
+    const price = (x) => (typeof x.price === "number" ? x.price : Infinity);
+    const sorters = {
+      new: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+      low: (a, b) => price(a) - price(b),
+      high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
+      must: (a, b) => ((b.priority === "must") - (a.priority === "must")) || ((b.createdAt || 0) - (a.createdAt || 0)),
+    };
+    list.sort(sorters[state.sort]);
+
+    const grid = $("grid"); grid.replaceChildren();
+    list.forEach((it) => grid.appendChild(card(it)));
+
+    const empty = $("empty");
+    empty.hidden = !state.ready || list.length > 0;
+    if (!empty.hidden) {
+      const none = items.length === 0;
+      $("emptyTitle").textContent = none ? "Your list is empty" : q ? "No matches" : state.filter === "got" ? "Nothing checked off yet" : "You got everything";
+      $("emptyText").textContent = none ? "Add the first thing you want. Upload a photo, type the price, and it shows up here with a running total."
+        : q ? "Try a different word, or clear the search." : state.filter === "got" ? "Tap “Got it” on an item once you buy it and it moves here." : "Every item on your list is checked off. Add something new?";
+      $("emptyAdd").hidden = !(none || state.filter === "want");
+    }
+  }
+
+  function card(it) {
+    const c = el("article", "card" + (it.got ? " got" : ""));
+    const ph = el("div", "photo");
+    const src = photoSrc(it);
+    if (src) {
+      const img = new Image(); img.alt = it.name || "Item photo"; img.loading = "lazy"; img.src = src;
+      img.onerror = () => img.replaceWith(el("div", "ph", (it.name || "?").trim().charAt(0).toUpperCase()));
+      ph.appendChild(img);
+    } else ph.appendChild(el("div", "ph", (it.name || "?").trim().charAt(0).toUpperCase() || "?"));
+    if (typeof it.price === "number") ph.appendChild(el("span", "tag", fmt(it.price)));
+    if (it.got) ph.appendChild(el("span", "badge got", "Got it"));
+    else if (it.example) ph.appendChild(el("span", "badge ex", "Example"));
+    c.appendChild(ph);
+
+    const b = el("div", "body");
+    b.appendChild(el("h3", "name", it.name || "Untitled"));
+    const meta = el("div", "meta");
+    if (it.priority === "must") meta.appendChild(el("span", "chip must", "Must have"));
+    if (it.store) meta.appendChild(el("span", null, it.store));
+    if (typeof it.link === "string" && it.link.startsWith("https://")) {
+      const a = el("a", null, "View ↗"); a.href = it.link; a.target = "_blank"; a.rel = "noopener noreferrer"; meta.appendChild(a);
+    }
+    if (meta.childNodes.length) b.appendChild(meta);
+    if (it.notes) b.appendChild(el("p", "notes", it.notes));
+    c.appendChild(b);
+
+    if (state.confirmId === it.id) {
+      const cf = el("div", "confirm");
+      cf.appendChild(el("span", null, "Delete this item?"));
+      const yes = el("button", "btn danger-solid", "Delete"); yes.type = "button"; yes.onclick = () => doDelete(it);
+      const no = el("button", "btn", "Keep"); no.type = "button"; no.onclick = () => { state.confirmId = null; render(); };
+      cf.append(yes, no); c.appendChild(cf);
+      return c;
+    }
+    const act = el("div", "actions");
+    const got = el("button", "btn grow" + (it.got ? " is-got" : ""), it.got ? "✓ Got it" : "Got it"); got.type = "button";
+    got.setAttribute("aria-pressed", it.got ? "true" : "false");
+    got.onclick = () => store.update(it.id, { got: !it.got }).catch(failed);
+    const ed = el("button", "btn", "Edit"); ed.type = "button"; ed.onclick = () => openForm(it);
+    const del = el("button", "btn danger", "Delete"); del.type = "button"; del.onclick = () => { state.confirmId = it.id; render(); };
+    act.append(got, ed, del); c.appendChild(act);
+    return c;
+  }
+
+  async function doDelete(it) {
+    state.confirmId = null;
+    try {
+      await store.remove(it.id);
+      if (it.photo && assets) assets.delete(it.photo).catch(() => {});
+      toast("Deleted");
+    } catch (e) { failed(e); }
+    render();
+  }
+  function failed(e) {
+    const code = e && e.code;
+    toast(code === "permission_denied" ? "You can view this list but not change it." : code === "quota_exceeded" ? "The list is full. Delete some items first." : "That didn't save. Try again.");
+  }
+
+  // ---------- controls ----------
+  document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    state.filter = b.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    render();
+  }));
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+
+  // ---------- form ----------
+  let editing = null, pendingPhoto = null, removePhoto = false, previewUrl = null;
+  function setThumb(src) {
+    const t = $("thumb"); t.replaceChildren();
+    if (src) { const i = new Image(); i.src = src; i.alt = "Photo preview"; t.appendChild(i); } else t.textContent = "No photo";
+    $("clearPhoto").hidden = !src;
+  }
+  function openForm(it) {
+    editing = it || null; pendingPhoto = null; removePhoto = false;
+    $("mTitle").textContent = it ? "Edit item" : "Add item";
+    $("saveBtn").textContent = it ? "Save changes" : "Save item";
+    $("fName").value = it ? it.name || "" : "";
+    $("fPrice").value = it && typeof it.price === "number" ? it.price.toFixed(2) : "";
+    $("fPri").value = it && it.priority === "must" ? "must" : "nice";
+    $("fStore").value = it ? it.store || "" : "";
+    $("fLink").value = it ? it.link || "" : "";
+    $("fNotes").value = it ? it.notes || "" : "";
+    $("fErr").hidden = true;
+    setThumb(it ? photoSrc(it) : null);
+    $("overlay").hidden = false;
+    setTimeout(() => $("fName").focus(), 30);
+  }
+  function closeForm() { $("overlay").hidden = true; if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = null; pendingPhoto = null; }
+  $("addBtn").onclick = () => openForm();
+  $("emptyAdd").onclick = () => openForm();
+  $("mClose").onclick = closeForm;
+  $("cancelBtn").onclick = closeForm;
+  $("overlay").addEventListener("mousedown", (e) => { if (e.target === $("overlay")) closeForm(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("overlay").hidden) closeForm(); });
+
+  function loadImage(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file); const img = new Image();
+      img.onload = () => res({ img, url }); img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("That file isn't an image this browser can open.")); };
+      img.src = url;
+    });
+  }
+  function shrink(img, max, quality) {
+    const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+  async function takeFile(file) {
+    if (!file || !/^image\//.test(file.type)) { showErr("Choose an image file (JPG, PNG, WebP or GIF)."); return; }
+    try {
+      const { img, url } = await loadImage(file);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = url; pendingPhoto = img; removePhoto = false; setThumb(url); $("fErr").hidden = true;
+    } catch (e) { showErr(e.message); }
+  }
+  $("pickBtn").onclick = () => $("file").click();
+  $("file").addEventListener("change", (e) => { takeFile(e.target.files[0]); e.target.value = ""; });
+  $("clearPhoto").onclick = () => { pendingPhoto = null; removePhoto = true; setThumb(null); };
+  const drop = $("drop");
+  ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => takeFile(e.dataTransfer.files[0]));
+  document.addEventListener("paste", (e) => {
+    if ($("overlay").hidden) return;
+    const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/"));
+    if (f) { e.preventDefault(); takeFile(f); }
+  });
+
+  function showErr(t) { const e = $("fErr"); e.textContent = t; e.hidden = false; }
+  function canvasBlob(c, q) { return new Promise((r) => c.toBlob(r, "image/jpeg", q)); }
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("fName").value.trim();
+    if (!name) { showErr("Give the item a name."); $("fName").focus(); return; }
+    const rawPrice = $("fPrice").value.replace(/[$,\s]/g, "");
+    let price = null;
+    if (rawPrice) { price = Number(rawPrice); if (!isFinite(price) || price < 0) { showErr("Enter the price as a number, like 49.99."); $("fPrice").focus(); return; } price = Math.round(price * 100) / 100; }
+    let link = $("fLink").value.trim();
+    if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
+    if (link && !link.startsWith("https://")) { showErr("Links need to start with https://"); return; }
+
+    const data = { name, price, priority: $("fPri").value, store: $("fStore").value.trim(), link, notes: $("fNotes").value.trim() };
+    const save = $("saveBtn"); save.disabled = true; const label = save.textContent; save.textContent = "Saving…";
+    const oldPhoto = editing && editing.photo;
+    try {
+      if (pendingPhoto) {
+        if (assets) {
+          const blob = await canvasBlob(shrink(pendingPhoto, 1400, 0.86), 0.86);
+          const up = await assets.upload(blob, { type: "image/jpeg" });
+          data.photo = up.id; data.photoData = null;
+        } else {
+          data.photoData = shrink(pendingPhoto, 520, 0.72).toDataURL("image/jpeg", 0.72); data.photo = null;
+        }
+      } else if (removePhoto) { data.photo = null; data.photoData = null; }
+
+      if (editing) {
+        await store.update(editing.id, data);
+        if (oldPhoto && assets && (pendingPhoto || removePhoto) && data.photo !== oldPhoto) assets.delete(oldPhoto).catch(() => {});
+        toast("Saved");
+      } else {
+        await store.add({ ...data, got: false, createdAt: Date.now() });
+        toast("Added to your list");
+        if (state.filter === "got") $("q").value = "", state.q = "";
+      }
+      closeForm();
+    } catch (err) {
+      const code = err && err.code;
+      showErr(code === "too_large" ? "That photo is too large. Try a smaller one."
+        : code === "permission_denied" || code === "not_granted" ? "You can view this list but not change it."
+        : code === "quota_or_state" ? "Photo storage is full. Delete a few items with photos first."
+        : (err && err.message && !code) ? err.message : "That didn't save. Check your connection and try again.");
+    } finally { save.disabled = false; save.textContent = label; }
+  });
+
+  boot();
+})();
+</script>
